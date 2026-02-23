@@ -86,6 +86,25 @@ def addProduct():
     connection.commit()
     return jsonify({"message":"Product added successfully"})
 
+@app.route("/api/get_products")
+def getProducts():
+    # create a coonection to the database
+    connection = pymysql.connect(host="localhost", user="root", password="", database="tracy_sokogarden")
+
+    # create cursor
+    cursor= connection.cursor(pymysql.cursors.DictCursor)
+
+    sql = "select * from product_details"
+    # execute query
+    cursor.execute(sql)
+     
+    if cursor.rowcount == 0:
+        return jsonify({"message:""Out of stock"})
+    else:
+        # fetch the products
+        products = cursor.fetchall()
+        return jsonify(products)
+
 
 
 if __name__ =="__main__":
